@@ -1,3 +1,4 @@
+import os
 from app.config import Config
 from app.models.embedding import get_google_embedding
 from app.models.generation import get_llm
@@ -8,8 +9,8 @@ from weaviate.classes.init import Auth
 
 def connect_to_vectordb():
     # Best practice: store your credentials in environment variables
-    weaviate_url = "https://xszeyzqto6blwazoincfg.c0.asia-southeast1.gcp.weaviate.cloud"
-    weaviate_api_key = "TpxLQjiwzoqAYWtyrk5MgWI6EUTU9BcgvEmR"
+    weaviate_url = os.environ["WEAVIATE_URL"]
+    weaviate_api_key = os.environ["WEAVIATE_API_KEY"]
 
     # Connect to Weaviate Cloud
     client = weaviate.connect_to_weaviate_cloud(
